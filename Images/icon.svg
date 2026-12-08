@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
-  <!-- VO: Creative Fly Speed | Dasik Studio Vector Icon -->
+  <!-- VO: Creative Fly Speed | Dasik Studio Keyword Icon -->
   <rect width="128" height="128" fill="#2A2C2E"/>
+  <rect x="7" y="7" width="114" height="114" rx="12" fill="none" stroke="#35383C" stroke-width="3"/>
   
-  <!-- Three-tier geometric wing -->
-  <path d="M36 42 C58 26 88 22 108 32 C98 44 82 50 64 52 L100 54 C90 66 74 70 58 70 L90 74 C78 84 62 86 44 82 C36 74 32 58 36 42 Z" fill="#FFFFFF"/>
-  <!-- Speed chevrons / thrust streaks on left -->
-  <path d="M16 54 L26 64 L16 74" fill="none" stroke="#A7AFB9" stroke-width="5" stroke-linecap="square"/>
-  <path d="M26 84 L38 94 L26 104" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="square"/>
-  <rect x="16" y="38" width="14" height="5" fill="#A7AFB9"/>
-
+  <!-- Collection prefix pill -->
+  <rect x="34" y="18" width="60" height="22" rx="4" fill="#E6E9EE"/>
+  <text x="64" y="34" text-anchor="middle" font-family="'Segoe UI', 'Arial Black', Arial, sans-serif" font-weight="900" font-size="14" letter-spacing="1.5" fill="#2A2C2E">VO:</text>
+  <text x="64" y="87" text-anchor="middle" font-family="'Segoe UI', 'Arial Black', Arial, sans-serif" font-weight="900" font-size="31" letter-spacing="-0.8" fill="#FFFFFF">CFLY</text>
+  <rect x="26" y="108" width="76" height="3.5" rx="1.5" fill="#A7AFB9" opacity="0.6"/>
 </svg>
