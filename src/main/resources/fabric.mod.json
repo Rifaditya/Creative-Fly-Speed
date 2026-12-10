@@ -11,7 +11,7 @@
     "homepage": "https://github.com/Rifaditya/Creative-Fly-Speed",
     "sources": "https://github.com/Rifaditya/Creative-Fly-Speed"
   },
-  "license": "GPL-3.0-or-later",
+  "license": "DSRL-1.0",
   "icon": "assets/vo_creative_fly_speed/icon.png",
   "environment": "*",
   "entrypoints": {
@@ -20,6 +20,9 @@
     ],
     "client": [
       "net.vanillaoutsider.vo_creative_fly_speed.CreativeFlySpeedFabricClient"
+    ],
+    "modmenu": [
+      "net.vanillaoutsider.vo_creative_fly_speed.client.CreativeFlySpeedModMenu"
     ]
   },
   "mixins": [
@@ -31,6 +34,10 @@
     "java": ">=17",
     "fabric-api": "*",
     "dasik-library": ">=1.4.0"
+  },
+  "suggests": {
+    "yet-another-config-lib": "*",
+    "modmenu": "*"
   },
   "custom": {
     "modmenu": {
