@@ -43,4 +43,4 @@ Output JAR: `build/libs/creative-fly-speed-<version>.jar`
 
 ## License
 
-GPL-3.0-or-later
+Dasik Source-on-Request License ([DSRL v1.0](https://rifaditya.github.io/DSRL/license.html))
