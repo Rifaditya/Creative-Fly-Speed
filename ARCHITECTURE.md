@@ -22,4 +22,4 @@
 - **Pillar 2**: `CreativeFlySpeedConcurrencyLoadTest` (50 worker threads, 500,000 operations)
 - **Pillar 3**: `CreativeFlySpeedCommandTest` (Brigadier AST syntax, permissions, and parsing)
 - **Pillar 4**: `CreativeFlySpeedGameTest` (Gamemode transition simulation & epsilon guarding)
-- **Pillar 5**: `CreativeFlySpeedSidednessContractTest` (Bytecode and source sidedness contract + GPLv3 headers)
+- **Pillar 5**: `CreativeFlySpeedSidednessContractTest` (Bytecode and source sidedness contract + headerless source hygiene (DSRL v1.0))
