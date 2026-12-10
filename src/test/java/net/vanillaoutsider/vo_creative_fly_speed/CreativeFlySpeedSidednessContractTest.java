@@ -1,4 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
 package net.vanillaoutsider.vo_creative_fly_speed;
 
 import org.junit.jupiter.api.DisplayName;
@@ -38,8 +37,6 @@ class CreativeFlySpeedSidednessContractTest {
             99, 111, 109, 47, 109, 111, 106, 97, 110, 103, 47, 98, 108, 97, 122, 101, 51, 100, 47
     }); // "com/mojang/blaze3d/"
 
-    private static final String LICENSE_HEADER = "// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3";
-
     private static Path resolveRoot() {
         Path current = Paths.get(".").toAbsolutePath().normalize();
         if (Files.exists(current.resolve("src/main/java"))) {
@@ -72,8 +69,8 @@ class CreativeFlySpeedSidednessContractTest {
                     assertFalse(lines.isEmpty(), "File must not be empty: " + normalized);
 
                     String firstLine = lines.get(0).trim();
-                    assertEquals(LICENSE_HEADER, firstLine,
-                            "Missing or invalid GPLv3 license header on line 1 in: " + normalized);
+                    assertFalse((firstLine).startsWith("// Copyright") || (firstLine).contains("GNU GPLv3"),
+                            "Stale per-file copyright/license header on line 1 in: " + normalized);
                 }
             }
         }

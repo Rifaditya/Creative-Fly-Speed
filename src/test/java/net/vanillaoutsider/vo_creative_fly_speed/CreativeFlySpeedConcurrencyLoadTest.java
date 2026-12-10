@@ -1,4 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
 package net.vanillaoutsider.vo_creative_fly_speed;
 
 import org.junit.jupiter.api.DisplayName;
