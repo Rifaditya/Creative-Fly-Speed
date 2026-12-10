@@ -24,4 +24,4 @@
 
 ## License
 
-GNU General Public License v3.0 (GPL-3.0-or-later)
+[DSRL v1.0](https://rifaditya.github.io/DSRL/license.html)
