@@ -11,7 +11,7 @@
         "homepage": "https://github.com/Rifaditya/Creative-Fly-Speed",
         "sources": "https://github.com/Rifaditya/Creative-Fly-Speed"
     },
-    "license": "GPL-3.0-or-later",
+    "license": "DSRL-1.0",
     "icon": "assets/vo_creative_fly_speed/icon.png",
     "environment": "*",
     "entrypoints": {
