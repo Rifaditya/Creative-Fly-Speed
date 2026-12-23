@@ -1,12 +1,8 @@
-# 📋 Creative Fly Speed Release Queue & Backlog
+# Release Queue — Creative Fly Speed (`MC 26.4.1`)
 
-This file tracks which built versions (from `/Archive/builds/`) have been manually uploaded to Modrinth/CurseForge. 
-Open this file in your editor and change `[ ]` to `[x]` when you publish a version.
+- **Target Anchor**: `MC 26.4.1` (`>=26.4- <26.5-`)
+- **Modrinth ID**: `Ph0Nj6yV` | **CurseForge ID**: `1771719`
 
-## 🚀 Published & Backlog Queue
+## Queued Releases
 
-- [x] **`1.2.0+26.3`** (2026-11-01) - Add Optional Client Configuration GUI (YACL / ModMenu Integration)
-- [x] **`1.1.0+26.3`** (2026-10-31) - Lead Anchor Overhaul & 5-Pillar Verification Harness
-- [x] **`1.0.1+26.3`** (2026-09-24) - Dasik Library 1.9.2 Integration
-- [x] **`1.0.0+26.3`** (2026-09-14) - Initial Minecraft 26.3 Release. - Ported Creative Fly Speed to Minecraft 26.3 snapshot-6, targeting Fabric Loader 0.19.3, Fabric API 0.156.1+26.3, and DasikLibrary 1.8.39.
-- [x] **`1.0.0+build.3`** (SUPERSEDED)
+- [ ] **1.2.0+26.4.1** - **MC 26.4.1 Anchor 7 Port:** Migrated `CreativeFlySpeedCommand` to `CommandPermissionLevels` and `IntegerArgument`, updated `fabric.mod.json` to `>=26.4- <26.5-` and `DSRL-1.0` (`DasikLibrary 1.14.0+26.4.1`, Loom `1.20.2`, Gradle `9.9.0`).

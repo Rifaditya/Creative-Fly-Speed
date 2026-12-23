@@ -1,5 +1,5 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.15-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom' version '1.20.2'
     id 'maven-publish'
 }
 
@@ -17,7 +17,7 @@ repositories {
     maven { url = "https://maven.shedaniel.me/" }
     mavenCentral()
     flatDir {
-        dirs 'e:/Minecraft Project/DasikLibrary-Rebuilt/Archive/builds', 'e:/Minecraft Project/minecraft-mod-release-hub/archives/Dasik Library'
+        dirs 'e:/Minecraft Project/minecraft-mod-release-hub/archives/Dasik Library'
     }
 }
 
@@ -27,7 +27,7 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-    implementation "net.dasik.social:dasik-library:${project.dasik_library_version}"
+    implementation "net.dasik.social:dasik-library-fabric:${project.dasik_library_version}:fabric"
 
     // Optional GUI Dependencies (YACL + ModMenu)
     compileOnly "com.terraformersmc:modmenu:18.0.0-beta.1"
@@ -49,9 +49,6 @@ processResources {
 }
 
 loom {
-    mixin {
-        defaultRefmapName = "creative-fly-speed-refmap.json"
-    }
 }
 
 java {
@@ -69,6 +66,13 @@ test {
 }
 
 jar {
+    manifest {
+        attributes(
+            'License': 'DSRL v1.0',
+            'Implementation-License': 'DSRL-1.0',
+            'License-URL': 'https://github.com/Rifaditya/dasik-license/blob/main/DSRL-1.0.md'
+        )
+    }
     from("LICENSE") {
         rename { "${it}_${project.archives_base_name}" }
     }
@@ -154,8 +158,8 @@ afterEvaluate {
                     }
 
                     // 4. Modrinth App Profile mods directory
-                    [new File("C:/Users/fmrif/AppData/Roaming/ModrinthApp/profiles/26.3/mods"),
-                     new File("C:/Users/fmrif/AppData/Roaming/ModrinthApp/profiles/Fabric 26.3/mods")].each { profileDir ->
+                    [new File("C:/Users/fmrif/AppData/Roaming/ModrinthApp/profiles/26.4.1/mods"),
+                     new File("C:/Users/fmrif/AppData/Roaming/ModrinthApp/profiles/Fabric 26.4.1/mods")].each { profileDir ->
                         if (profileDir.exists()) {
                             profileDir.listFiles().each { file ->
                                 if (file.name.startsWith(project.archives_base_name) && file.name.endsWith(".jar") && !file.name.equals(jarFile.name)) {

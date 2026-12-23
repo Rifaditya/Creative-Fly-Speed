@@ -1,55 +1,37 @@
 <p align="center">
   <a href="https://discord.gg/EV99bgAFqb"><img src="https://img.shields.io/badge/Discord-Join_Community-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="Join Discord"></a>
-  <a href="https://www.curseforge.com/minecraft/mc-mods/dasik-libary"><img src="https://img.shields.io/badge/Requires-Dasik_Library-red?style=for-the-badge&amp;logo=modrinth" alt="Requires Dasik Library"></a>
   <a href="https://www.curseforge.com/minecraft/mc-mods/fabric-api"><img src="https://img.shields.io/badge/Requires-Fabric_API-blue?style=for-the-badge&amp;logo=fabric" alt="Requires Fabric API"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/dasik-libary"><img src="https://img.shields.io/badge/Requires-Dasik_Library-purple?style=for-the-badge" alt="Requires Dasik Library"></a>
   <img src="https://img.shields.io/badge/Environment-Server_&amp;_Client-success?style=for-the-badge" alt="Server &amp; Client">
-  <img src="https://img.shields.io/badge/Language-Java_17_to_25-orange?style=for-the-badge&amp;logo=java" alt="Java 17-25">
-  <img src="https://img.shields.io/badge/License-DSRL_v1.0-green?style=for-the-badge" alt="License DSRL v1.0">
-  <img src="https://img.shields.io/badge/Minecraft-1.20.1_to_26.x-brightgreen?style=for-the-badge" alt="Minecraft 1.20.1 to 26.x">
-  <a href="https://ko-fi.com/dasikigaijin"><img src="https://img.shields.io/badge/Support_on-Ko--fi-FF5E5B?style=for-the-badge&amp;logo=kofi&amp;logoColor=white" alt="Support on Ko-fi"></a>
+  <img src="https://img.shields.io/badge/Language-Java_17_to_25-orange?style=for-the-badge&amp;logo=java" alt="Java 17 to 25">
+  <a href="https://rifaditya.github.io/DSRL/license.html"><img src="https://img.shields.io/badge/License-DSRL_v1.0-green?style=for-the-badge" alt="License DSRL v1.0"></a>
+  <img src="https://img.shields.io/badge/Minecraft-1.20.1_to_26.3-brightgreen?style=for-the-badge" alt="Minecraft 1.20.1 to 26.3">
 </p>
-<h2>🦅 Creative Fly Speed</h2>
-<blockquote><p><strong>"Unchain Creative Flight. Precision Maneuvering Meets Hypersonic World Navigation."</strong></p></blockquote>
+<h2>Creative Fly Speed</h2>
+<blockquote><p><strong>"Server-authoritative permille controls for Creative and Spectator flight speeds."</strong></p></blockquote>
+<p>Vanilla Creative flight speed is fixed (<code>0.05 blocks/tick</code>), which can feel slow across large terrain surveys yet floaty when detailing tight interiors.</p>
+<p><strong>Creative Fly Speed</strong> provides independent <strong>Creative</strong> and <strong>Spectator</strong> speed multipliers expressed in permille (<code>1000 = 1.0x</code>), configurable via <code>/cfs</code> commands, GameRules, or an optional ModMenu + YACL client screen.</p>
+<p>Part of the <strong>Vanilla Outsider Collection</strong> — mods designed to refine vanilla gameplay mechanics.</p>
+<blockquote><p><strong>1 Jar 1 Version Policy &amp; Architecture:</strong> - <strong>1 Jar 1 Version Policy:</strong> I build <strong>1 dedicated JAR for each Minecraft version</strong> (<code>1.20.1</code>, <code>1.21.1</code>, <code>1.21.11</code>, <code>26.1.2</code>, <code>26.2</code>, <code>26.3</code>). Download the build matching your Minecraft installation. - <strong>Required Dependencies:</strong> Requires <strong><a href="https://www.curseforge.com/minecraft/mc-mods/fabric-api">Fabric API</a></strong> and <strong><a href="https://www.curseforge.com/minecraft/mc-mods/dasik-libary">Dasik Library</a></strong> (<code>&gt;=1.4.0</code> on <code>1.20.1</code>–<code>1.21.11</code>, <code>&gt;=1.9.0</code> on <code>26.1.2</code>–<code>26.3</code>). - <strong>Server-Authoritative:</strong> Install on your server and vanilla clients can fly at calibrated speeds without any client mod required.</p></blockquote>
 <hr>
-<h2>📖 Introduction</h2>
-<p>Building massive mega-structures, laying complex redstone contraptions, or surveying vast landscapes in Minecraft's Creative Mode can be frustrating with vanilla's sluggish, fixed flight speed. Double-tapping sprint gives only a small speed boost, leaving long-distance navigation slow and tedious. On the other hand, when trying to detail interiors or place blocks in tight quarters, vanilla flight can feel too fast and floaty, causing you to constantly overshoot your target.</p>
-<p><strong>Creative Fly Speed</strong> gives you complete, calibrated control over your creative and spectator flight velocities. Built with lightweight server-authoritative architecture under the <strong>Vanilla Outsider Collection</strong>, it introduces permille-based speed multipliers ($1000 = 1.0\times$), independent Creative vs. Spectator GameRules, an ergonomic <code>/cfs</code> Brigadier command suite, and an optional ModMenu &amp; YACL client configuration screen.</p>
-<blockquote><p><strong>1 Jar 1 Version Policy:</strong> I build <strong>1 dedicated JAR for each Minecraft version</strong> (e.g. MC 1.20.1, MC 1.21.1, MC 1.21.11, MC 26.1.2, MC 26.2, MC 26.3). Please download the exact build that matches your Minecraft installation! <strong>Multiplayer Architecture (Server-Authoritative):</strong> Install on your dedicated server and all players can fly at custom speeds! Vanilla clients can connect freely with zero required client-side mod installations. Installing on the client enables the optional in-game configuration GUI.</p></blockquote>
-<p>Part of the <strong>Vanilla Outsider Collection</strong> — lightweight mods designed to refine and elevate the vanilla Minecraft experience.</p>
-<hr>
-<h2>✨ Features</h2>
-<h3>⚡ Pure $O(1)$ Lightweight Velocity Scaling</h3>
+<h2>Features</h2>
+<h3>Granular Permille Speed Calibration</h3>
 <ul>
-  <li><strong>Zero Heap Allocations:</strong> Computes velocity on player tick with pure primitive arithmetic ($0\text{ bytes}$ GC pressure).</li>
-  <li><strong>Stale State Gating:</strong> Only updates player abilities when the target speed actually changes, generating zero unnecessary network packets.</li>
+  <li><strong>Permille Scale (<code>1000 = 1.0x</code>):</strong> Scales vanilla flight (<code>0.05 blocks/tick</code>) linearly using primitive arithmetic, where <code>200</code> gives <code>0.2x</code> fine-building speed and <code>2500</code> gives <code>2.5x</code> rapid travel.</li>
+  <li><strong>Dirty-Check Ability Sync:</strong> Only dispatches <code>onUpdateAbilities()</code> when the computed speed differs from the player's current speed (<code>&gt; 1e-6f</code>).</li>
 </ul>
-<h3>🎯 Granular Permille Speed Calibration</h3>
+<h3>Independent Creative, Spectator &amp; Survival Isolation</h3>
 <ul>
-  <li><strong>Intuitive Permille Multipliers:</strong> Speeds are configured in permille, where <strong>$1000 = 1.0\times$</strong> default vanilla flight speed ($0.05\text{ blocks/tick}$).</li>
-  <li><strong>Micro-Building Precision:</strong> Dial speed down to $200$ ($0.2\times$) or $500$ ($0.5\times$) for micro-block placement and cinematic camera passes.</li>
-  <li><strong>Supersonic Traversal:</strong> Dial speed up to $2500$ ($2.5\times$), $5000$ ($5.0\times$), or higher for lightning-fast terrain exploration.</li>
+  <li><strong>Separate GameRules:</strong> Tunes Creative building and Spectator camera movement independently without mixing speeds.</li>
+  <li><strong>Survival Reset:</strong> Automatically resets flight speed back to vanilla <code>0.05f</code> when switching into Survival or Adventure mode.</li>
 </ul>
-<h3>🛡️ Independent Creative &amp; Spectator Speeds</h3>
+<h3>Brigadier Command Suite &amp; Optional YACL GUI</h3>
 <ul>
-  <li><strong>Separate GameRules:</strong> Calibrate Creative building speed and Spectator exploration speed independently without conflicting rules.</li>
-  <li><strong>Survival Integrity:</strong> When switching back to Survival or Adventure mode, your player abilities immediately revert to standard vanilla values.</li>
-</ul>
-<h3>🎮 Ergonomic In-Game Brigadier Command Suite</h3>
-<ul>
-  <li><strong>Fast Commands:</strong> Use <code>/cfs</code> or <code>/creativeflyspeed</code> to inspect current flight speeds, change values live, or reset to vanilla defaults.</li>
-  <li><strong>Permission Safe:</strong> Read-only commands (<code>/cfs status</code>, <code>/cfs help</code>, <code>/cfs get</code>) are available to all players; mutation commands require Game Master permissions (Operator level 2).</li>
-</ul>
-<h3>🖥️ Optional Client Configuration Screen</h3>
-<ul>
-  <li><strong>Seamless GUI:</strong> When <strong>ModMenu</strong> and <strong>YetAnotherConfigLib (YACL)</strong> are installed on the client, access a clean visual slider settings menu directly from the Pause menu or ModMenu.</li>
-  <li><strong>Dual-Context Sync:</strong> In singleplayer, slider adjustments immediately update live GameRules in real time and persist to <code>config/vo_creative_fly_speed.json</code>.</li>
-</ul>
-<h3>🌐 Clean World Save Resilience</h3>
-<ul>
-  <li><strong>Zero World Clutter:</strong> The mod stores no custom NBT entities or broken chunk data. Removing the mod at any time leaves world saves completely uncorrupted.</li>
+  <li><strong>Commands:</strong> <code>/cfs</code> (<code>/creativeflyspeed</code>) provides read-only inspection (<code>help</code>, <code>status</code>, <code>get</code>) for all players and OP Level <code>2</code> controls (<code>set</code>, <code>reset</code>).</li>
+  <li><strong>Optional Client GUI (<code>1.21.1</code>–<code>26.3</code>):</strong> When <strong><a href="https://www.curseforge.com/minecraft/mc-mods/modmenu">ModMenu</a></strong> and <strong><a href="https://www.curseforge.com/minecraft/mc-mods/yacl">YetAnotherConfigLib (YACL v3)</a></strong> are installed, exposes <code>100–20000</code> permille sliders (<code>step 100</code>) synced to live singleplayer GameRules and written to <code>config/creative_fly_speed.json</code>. <em>(Note: <code>1.20.1</code> is published at <code>1.1.0+1.20.1</code> prior to GUI integration; in worlds with active rules, live <code>/gamerule</code> / <code>/cfs</code> commands remain authoritative.)</em></li>
 </ul>
 <hr>
-<h2>📊 Feature Comparison Matrix</h2>
+<h2>Feature Comparison Matrix</h2>
 <table>
   <thead>
     <tr>
@@ -60,109 +42,98 @@
   </thead>
   <tbody>
     <tr>
-      <td><strong>Speed Calibration</strong></td>
-      <td>Fixed single speed ($0.05\text{ blocks/tick}$)</td>
-      <td><strong>Granular permille scaling ($1000 = 1.0\times$)</strong></td>
+      <td><strong>Flight Calibration</strong></td>
+      <td>Fixed <code>0.05 blocks/tick</code></td>
+      <td>Permille multiplier (<code>1000 = 1.0x</code>)</td>
     </tr>
     <tr>
-      <td><strong>Micro-Placement Mode</strong></td>
-      <td>❌ None (constant overshooting)</td>
-      <td><strong>✅ Yes (e.g. $200 = 0.2\times$ micro speed)</strong></td>
+      <td><strong>Micro-Building Slowdown</strong></td>
+      <td>Not supported</td>
+      <td>Supported (e.g. <code>200 = 0.2x</code>)</td>
     </tr>
     <tr>
-      <td><strong>Spectator Separation</strong></td>
-      <td>❌ Shared or fixed</td>
-      <td><strong>✅ Independent Spectator GameRule</strong></td>
+      <td><strong>Spectator Independence</strong></td>
+      <td>Shared speed</td>
+      <td>Separate <code>spectator_fly_speed</code> GameRule</td>
     </tr>
     <tr>
       <td><strong>In-Game Commands</strong></td>
-      <td>❌ Vanilla <code>/gamerule</code> only</td>
-      <td><strong>✅ Dedicated <code>/cfs</code> Brigadier suite</strong></td>
+      <td><code>/gamerule</code> only</td>
+      <td>Dedicated <code>/cfs</code> (<code>1–100000</code>)</td>
     </tr>
     <tr>
-      <td><strong>Optional Visual GUI</strong></td>
-      <td>❌ None</td>
-      <td><strong>✅ ModMenu + YACL slider screen</strong></td>
+      <td><strong>Client Config GUI</strong></td>
+      <td>None</td>
+      <td>Optional ModMenu + YACL sliders (<code>100–20000</code> on <code>1.21.1+</code>)</td>
     </tr>
     <tr>
-      <td><strong>Server Requirements</strong></td>
-      <td>N/A</td>
-      <td><strong>✅ Pure server-side; vanilla clients can join</strong></td>
-    </tr>
-    <tr>
-      <td><strong>World Save Impact</strong></td>
+      <td><strong>Server Compatibility</strong></td>
       <td>Standard</td>
-      <td><strong>✅ Zero persistent NBT; 100% safe uninstall</strong></td>
+      <td>Server-authoritative; vanilla clients can join</td>
     </tr>
   </tbody>
 </table>
 <hr>
-<h2>🎮 In-Game Commands Reference</h2>
-<p>Use <code>/cfs</code> or <code>/creativeflyspeed</code>:</p>
+<h2>In-Game Commands (<code>/cfs</code>, <code>/creativeflyspeed</code>)</h2>
 <table>
   <thead>
     <tr>
       <th>Command</th>
-      <th>Permissions</th>
+      <th>Permission</th>
       <th>Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><code>/cfs help</code></td>
-      <td>All</td>
-      <td>Displays the in-game command help guide</td>
+      <td>All Players</td>
+      <td>Displays available commands and syntax.</td>
     </tr>
     <tr>
       <td><code>/cfs status</code></td>
-      <td>All</td>
-      <td>Displays current Creative and Spectator flying speeds</td>
+      <td>All Players</td>
+      <td>Displays active Creative and Spectator speeds.</td>
     </tr>
     <tr>
       <td><code>/cfs get creative</code></td>
-      <td>All</td>
-      <td>Prints the current Creative flight multiplier</td>
+      <td>All Players</td>
+      <td>Shows the Creative flight permille multiplier.</td>
     </tr>
     <tr>
       <td><code>/cfs get spectator</code></td>
-      <td>All</td>
-      <td>Prints the current Spectator flight multiplier</td>
+      <td>All Players</td>
+      <td>Shows the Spectator flight permille multiplier.</td>
     </tr>
     <tr>
-      <td><code>/cfs set creative <permille></code></td>
-      <td>Operator</td>
-      <td>Sets Creative flight speed ($1000 = 1.0\times$, range: $1$ to $100000$)</td>
+      <td><code>/cfs set creative &lt;permille&gt;</code></td>
+      <td>OP (Level 2)</td>
+      <td>Sets Creative speed (<code>1</code> to <code>100000</code>; <code>1000 = 1.0x</code>).</td>
     </tr>
     <tr>
-      <td><code>/cfs set spectator <permille></code></td>
-      <td>Operator</td>
-      <td>Sets Spectator flight speed ($1000 = 1.0\times$, range: $1$ to $100000$)</td>
+      <td><code>/cfs set spectator &lt;permille&gt;</code></td>
+      <td>OP (Level 2)</td>
+      <td>Sets Spectator speed (<code>1</code> to <code>100000</code>; <code>1000 = 1.0x</code>).</td>
     </tr>
     <tr>
       <td><code>/cfs reset</code></td>
-      <td>Operator</td>
-      <td>Resets both Creative and Spectator speeds to default ($1000$)</td>
+      <td>OP (Level 2)</td>
+      <td>Resets both speeds back to <code>1000</code>.</td>
     </tr>
   </tbody>
 </table>
-<h3>Example Usages</h3>
-<pre><code># Set Creative fly speed to 2.5x
-/cfs set creative 2500
-
-# Set Spectator fly speed to 5.0x for rapid surveying
+<p>Example commands:</p>
+<pre><code>/cfs set creative 2500
 /cfs set spectator 5000
-
-# Reset all flight speeds to vanilla defaults
 /cfs reset</code></pre>
 <hr>
-<h2>⚙️ Dynamic GameRules</h2>
-<p>Server administrators can also configure flight speeds directly through vanilla GameRules:</p>
+<h2>Native GameRules (<code>1–100000</code>)</h2>
+<blockquote><p><strong>Config vs. In-Game GameRules:</strong> Creative Fly Speed reads speed settings live from per-world GameRules (<code>Edit Game Rules</code>, <code>/gamerule</code>, or <code>/cfs set</code>). In singleplayer, adjusting YACL sliders syncs live GameRules and writes <code>config/creative_fly_speed.json</code>.</p></blockquote>
 <table>
   <thead>
     <tr>
       <th>GameRule Key</th>
       <th>Default</th>
-      <th>Value Meaning</th>
+      <th>Meaning</th>
       <th>Permitted Range</th>
     </tr>
   </thead>
@@ -170,35 +141,57 @@
     <tr>
       <td><code>vo_creative_fly_speed:creative_fly_speed</code></td>
       <td><code>1000</code></td>
-      <td>$1000 = 1.0\times$ speed ($0.05\text{ blocks/tick}$)</td>
-      <td><code>1</code> – <code>100000</code></td>
+      <td><code>1000 = 1.0x</code> (<code>0.05 blocks/tick</code>)</td>
+      <td><code>1 – 100000</code></td>
     </tr>
     <tr>
       <td><code>vo_creative_fly_speed:spectator_fly_speed</code></td>
       <td><code>1000</code></td>
-      <td>$1000 = 1.0\times$ speed ($0.05\text{ blocks/tick}$)</td>
-      <td><code>1</code> – <code>100000</code></td>
+      <td><code>1000 = 1.0x</code> (<code>0.05 blocks/tick</code>)</td>
+      <td><code>1 – 100000</code></td>
     </tr>
   </tbody>
 </table>
 <hr>
-<h2>📦 Multi-Era Version Support</h2>
-<p>I actively maintain Creative Fly Speed across 6 master version anchors under the <strong>1 Jar 1 Version Policy</strong>:</p>
-<ul>
-  <li><strong>Modern Sovereign Anchors:</strong> <code>MC 26.3</code>, <code>MC 26.2</code>, <code>MC 26.1.2</code> (Requires Fabric API + Dasik Library <code>v1.9.0+</code>)</li>
-  <li><strong>Transitional Anchors:</strong> <code>MC 1.21.11</code>, <code>MC 1.21.1</code> (Requires Fabric API + Dasik Library)</li>
-  <li><strong>Legacy Immortal Anchor:</strong> <code>MC 1.20.1</code> (Requires Fabric API + Dasik Library <code>v1.4.0+</code>)</li>
-</ul>
+<h2>Support &amp; Credits</h2>
+<p align="center">
+  <a href="https://ko-fi.com/dasikigaijin/tip"><img src="https://img.shields.io/badge/Ko--fi-Support%20Me-FF5E5B?style=for-the-badge&amp;logo=ko-fi&amp;logoColor=white" alt="Ko-fi"></a>
+  <a href="https://sociabuzz.com/dasikigaijin/tribe"><img src="https://img.shields.io/badge/SocioBuzz-Local_Support-7BB32E?style=for-the-badge" alt="SocioBuzz"></a>
+  <a href="https://saweria.co/DasikIgaijinn"><img src="https://img.shields.io/badge/Saweria-Local_Support-FFA500?style=for-the-badge" alt="Saweria"></a>
+</p>
+<blockquote><p><strong>Indonesian Users:</strong> SocioBuzz and Saweria support local payment methods (Gopay, OVO, Dana, etc.) if you want to support me without using PayPal or Ko-fi.</p></blockquote>
+<table>
+  <thead>
+    <tr>
+      <th>Role</th>
+      <th>Author / Link</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Creator / Author</strong></td>
+      <td><strong>Dasik</strong> (Rifaditya)</td>
+    </tr>
+    <tr>
+      <td><strong>Community</strong></td>
+      <td><a href="https://discord.gg/EV99bgAFqb">Official Discord</a></td>
+    </tr>
+    <tr>
+      <td><strong>Collection</strong></td>
+      <td>Vanilla Outsider Collection</td>
+    </tr>
+    <tr>
+      <td><strong>License</strong></td>
+      <td><a href="https://rifaditya.github.io/DSRL/license.html">Dasik Source-on-Request License (DSRL v1.0)</a></td>
+    </tr>
+    <tr>
+      <td><strong>Documentation</strong></td>
+      <td><a href="https://dasik-mc-studio.pages.dev/vanilla-outsider-creative-fly-speed/">Official Studio Docs</a></td>
+    </tr>
+  </tbody>
+</table>
+<blockquote><p><strong>Modpack Permissions &amp; Distribution:</strong><br> You are welcome to include this mod in any modpack on active official platforms. However, the mod file must be downloaded directly through official distribution channels (<strong>Modrinth</strong> or <strong>CurseForge</strong>). Re-uploading, mirroring, or redistributing the original mod JAR to third-party mirror sites, scraper portals, or unauthorized launchers is prohibited. <br><br> <strong>License &amp; Fork Guidelines (DSRL v1.0):</strong><br> This project is licensed under <a href="https://rifaditya.github.io/DSRL/license.html"><strong>DSRL v1.0</strong></a>. Substantial forks or community ports must credit Dasik (Rifaditya), remain under <strong>DSRL v1.0</strong>, and use a distinct name, ID, and icon.<br> <strong>Zero-change 1:1 re-uploads or clone forks without meaningful functional changes are not permitted.</strong></p></blockquote>
 <hr>
-<h2>📚 Official Documentation &amp; Wiki</h2>
-<ul>
-  <li>🌐 <strong><a href="https://dasik-mc-studio.pages.dev/vanilla-outsider-creative-fly-speed/">Official Web Portal</a></strong> — Browse interactive documentation, formulas, and version selectors.</li>
-  <li>📖 <strong><a href="https://dasik-mc-studio.pages.dev/vanilla-outsider-creative-fly-speed/">Official Documentation Portal</a></strong> — Comprehensive encyclopedic reference available in <strong>11 languages</strong> (English, German, Spanish, French, Indonesian, Japanese, Korean, Portuguese, Russian, Simplified &amp; Traditional Chinese).</li>
-</ul>
-<hr>
-<h2>☕ Support &amp; Community</h2>
-<p>If you enjoy my work and want to support ongoing multi-version maintenance and development:</p>
-<ul>
-  <li>☕ <strong><a href="https://ko-fi.com/dasikigaijin">Support on Ko-fi</a></strong> — Direct indie developer support</li>
-  <li>💬 <strong><a href="https://discord.gg/EV99bgAFqb">Join My Discord</a></strong> — Get updates, suggest features, and report feedback</li>
-</ul>
+<p align="center">
+  <strong>Made for the Minecraft community</strong><br>
+  <em>Part of the Vanilla Outsider Collection</em><br><em>Last updated: December 9, 2026</em><br><em>Description last updated: December 9, 2026</em></p>

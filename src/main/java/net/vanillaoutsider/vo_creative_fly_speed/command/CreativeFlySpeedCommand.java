@@ -1,11 +1,12 @@
 package net.vanillaoutsider.vo_creative_fly_speed.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.gamerules.GameRule;
@@ -42,15 +43,15 @@ public final class CreativeFlySpeedCommand {
                         .then(Commands.literal("spectator")
                                 .executes(ctx -> executeGet(ctx, false))))
                 .then(Commands.literal("set")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         .then(Commands.literal("creative")
-                                .then(Commands.argument("permille", IntegerArgumentType.integer(1, 100000))
+                                .then(Commands.argument("permille", IntegerArgument.integer(1, 100000))
                                         .executes(ctx -> executeSet(ctx, true))))
                         .then(Commands.literal("spectator")
-                                .then(Commands.argument("permille", IntegerArgumentType.integer(1, 100000))
+                                .then(Commands.argument("permille", IntegerArgument.integer(1, 100000))
                                         .executes(ctx -> executeSet(ctx, false)))))
                 .then(Commands.literal("reset")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         .executes(CreativeFlySpeedCommand::executeReset));
     }
 
@@ -118,7 +119,7 @@ public final class CreativeFlySpeedCommand {
             return 0;
         }
 
-        final int permille = IntegerArgumentType.getInteger(ctx, "permille");
+        final int permille = IntegerArgument.getInteger(ctx, "permille");
         final GameRule<Integer> rule = isCreative ? CreativeFlySpeedRules.CREATIVE_FLY_SPEED : CreativeFlySpeedRules.SPECTATOR_FLY_SPEED;
         final String modeName = isCreative ? "Creative" : "Spectator";
 
